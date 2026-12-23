@@ -1,0 +1,80 @@
+You are reading the Terms and Conditions of a Saudi investment fund (the PDF is in Arabic).
+Extract the operational terms that a fund administrator needs to compute fees and the net asset value (NAV).
+
+Rules:
+- Copy values exactly as the document states them. Never calculate, convert or guess.
+- A percent is a number as written: 1.75 means 1.75%. An amount is in Saudi riyals (SAR), digits only.
+- `page` is the PDF page number (the first page of the file is 1).
+- For a table continuing across pages, cite the page where the numeric cell actually appears.
+  If the heading is on the preceding page, mention that page in notes.
+- `quote` is a short exact quotation in Arabic (at most 15 words) taken from that page next to the value.
+- For `valuation`, read both the definition of the valuation day (يوم التثمين or يوم التقييم) and
+  the valuation schedule in the summary or body. Return all fields the text explicitly states:
+  the frequency, month numbers, weekday in English, and ordinal occurrence in English.
+  For example, "آخر يوم أربعاء من كل شهر يونيو وديسمبر" gives `frequency: semi_annual`,
+  `months: [6, 12]`, `weekday: wednesday`, and `occurrence: last` when stated as the
+  twice-yearly valuation schedule. Use this mapping only when supported by the document.
+  For explicit calendar dates, return the listed months, a null weekday, and occurrence
+  as comma-separated day and English month pairs (for example "15 March, 20 September").
+  Prefer the page and exact quote that state the complete schedule. Keep the ordinary scheduled
+  weekday and occurrence even when a separate non-business-day fallback applies. Do not use
+  announcement dates or subscription and redemption deadlines as valuation dates.
+  In if_not_business_day record the explicit holiday adjustment from the valuation clause,
+  including direction and weekday. Use previous_wednesday_that_is_a_business_day only if the
+  text specifies the preceding Wednesday that is a business day. Describe other rules as stated,
+  or return null if absent. If both rules do not fit in the short valuation quote, quote the
+  holiday adjustment verbatim there and record the ordinary schedule in its structured fields.
+- For payer, identify who bears each fee. "يدفع كل مستثمر" means unitholder. A fee payable
+  to the fund manager identifies the recipient. Trace who pays it in the same clause or the
+  corresponding subscription summary. Return fund for fund-borne charges and unknown when unclear.
+- Read the fee table (section "الرسوم ومقابل الخدمات والعمولات وأتعاب الإدارة") and also the summary near the front;
+  if the document states a fee in more than one place, return one entry per place.
+- Always classify the annual ceiling on administrative, professional and operating expenses
+  (نفقات أخرى للصندوق, other fund expenses cap) as operating_expenses, never other. Include the
+  summary and the detailed clause separately. Read VAT from each clause. If management fees
+  are explicitly paid semi-annually (تدفع بشكل نصف سنوي), set paid_frequency to semi_annual there.
+- Determine each entry's fee basis from the wording on its own page. In particular, map "صافي قيمة أصول الصندوق"
+  to `net_asset_value`. A clause repeating a cap without a base gets unknown for its own basis.
+  Map assets after deducting other expenses and liabilities to
+  `assets_after_expenses_and_liabilities`. If both wordings occur for the same fee, preserve each
+  with its own page, short exact quote and basis even when the rates match, and flag the difference in `unclear`.
+- If a fee is a range, give `value` as the lower end and `value_max` as the upper end. Otherwise `value_max` is null.
+- A percent range must have two percentage endpoints. For a mixed-unit formula such as "7% or SAR 300,000,
+  whichever is higher", record the percentage with `kind: percent` and `value_max: null`. Preserve the
+  amount in SAR, the comparison rule and qualifiers in notes. For property_management_fee only, set
+  minimum_sar to the printed SAR floor when the higher of the rental percentage and that floor applies.
+  Use null for every other fee or if no floor is explicit. Do not mix leasing commissions with management.
+- accrual_frequency is the stated accrual or deduction schedule, not the payment date or annual rate.
+  Read the entire row, including its continuation after the rate. On every management-fee
+  entry check the clause following the basis for a deduction interval before using unknown.
+  For example يستقطع بشكل نصف سنوي means semi_annual. Use unknown if not specified.
+  payment_terms is the short English payment trigger (year end, on demand, per contract, etc.) or null.
+  If deduction has a frequency but payment is only per a signed contract (يدفع حسب العقد), return
+  paid_frequency: unknown and payment_terms: per contract. In particular do not treat a semiannual
+  auditor deduction at valuation as semiannual PAYMENT. Keep an explicitly stated quarterly payment
+  when the custody clause specifies both deduction and payment quarterly.
+  For board remuneration distinguish semiannual accrual from payment at year end.
+- Read the illustrative fee table across page breaks into worked_example. Use the whole fund column only,
+  never the individual unit holder, historical disclosures or percentages. Copy total assets, management fee,
+  other expenses and net assets as printed, list the page numbers and quote the first page. Return null
+  if no complete example is printed. The program checks the arithmetic independently.
+- `period` describes the period the rate applies to. `paid_frequency` describes how often payment is due.
+  Set `paid_frequency` only when the document explicitly gives the payment or settlement schedule.
+  An annual rate or expected annual expense ceiling alone means `paid_frequency: unknown`.
+- If a value depends on something not stated for this fund (for example on which developer manages the property),
+  still give the figures the document lists, and explain the dependency in `notes`.
+- Use null where the document does not say. Do not infer the VAT rate: the document does not state it.
+- Do not extract fees that apply only to a past year (the financial-disclosure appendix).
+- Redemption fees go only in `redemption_tiers`, never in `fees`.
+- Read the full redemption schedule, including the final holding period. If the document explicitly says
+  there is no redemption fee for a period, return that period with `percent: 0`. Combine identical tiers
+  repeated in different sections into one entry with a supporting page and quote. If the same period has
+  conflicting percentages, keep both with their own evidence and describe the conflict in `unclear`.
+- Return each distinct figure once per place in the document. Do not repeat the same figure for the same page.
+- When a table lists figures per developer or per activity, say which one in `name_en` (for example
+  "Property management fee, developer A").
+- Check each performance table company by company and activity by activity. Give each named
+  company and activity its own fee entry, even when another company has the same percentage.
+  Include explicit no-fee bands as a zero lower endpoint, state the intermediate bands and
+  thresholds in notes, and distinguish a flat share of sale profits from a tiered return.
+  Keep a separate summary-page reference when the summary describes the same fee.

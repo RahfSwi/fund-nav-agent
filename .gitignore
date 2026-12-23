@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+out/
+.pytest_cache/
+
+.env.*
+*.pem
+*.key
+samples/terms/*.pdf
+!samples/terms/SNB-Capital-Real-Estate-Fund-Terms-AR.pdf
