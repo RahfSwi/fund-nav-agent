@@ -8,7 +8,7 @@ Preparing a NAV workbook starts with understanding the fund's Terms and Conditio
 
 I built Fund NAV Agent to automate this process, from reading the original Arabic document to generating a financial workbook that can be reviewed by an accountant. The application combines AI-based document extraction with deterministic financial calculations to keep results transparent and reproducible.
 
-![NAV dashboard](assets/nav-dashboard.png)
+![NAV dashboard](nav-dashboard.png)
 
 ## 01 — Key Features
 
@@ -20,21 +20,7 @@ I built Fund NAV Agent to automate this process, from reading the original Arabi
 
 ## 02 — System Architecture
 
-```mermaid
-flowchart TD
-    A[Fund Terms and Conditions] --> B[AI Extraction]
-    A -.-> C[Optional Deterministic Parsing]
-    B --> D[Review and Validation]
-    C -.-> D
-    D --> E[NAV Calculation Engine]
-    F[Invoices] --> G[Invoice Review]
-    D --> G
-    E --> G
-    E --> H[Dynamic Excel Workbook]
-    G --> H
-    style E fill:#167d78,stroke:#167d78,color:#fff
-    style H fill:#167d78,stroke:#167d78,color:#fff
-```
+![System architecture](system-architecture.png)
 
 ## 03 — Engineering Decisions
 
@@ -73,6 +59,8 @@ The demonstration uses publicly available Terms and Conditions of the SNB Capita
 
 The model applies the full operating expense estimate in the absence of actual expense data. Fee bases and VAT treatment are configurable. Property is held at cost in this example.
 
+![NAV per unit — 2026](nav-performance.png)
+
 > These figures are illustrative and do not reflect actual fund performance.
 
 ## 05 — Generated Financial Workbook
@@ -91,7 +79,7 @@ The formula-driven workbook allows users to inspect calculations, change assumpt
 | Daily | Daily balances and accruals |
 | Invoices | Invoice comparisons and suggested entries, when provided |
 
-![Balance sheet and reconciliation checks](assets/financial-workbook.png)
+![Balance sheet and reconciliation checks](financial-workbook.png)
 
 ## 06 — Application Walkthrough
 
@@ -99,19 +87,19 @@ The formula-driven workbook allows users to inspect calculations, change assumpt
 
 The demonstration extracted 49 entries: 45 fee entries and 4 redemption tiers. Users can inspect fee bases, payment schedules, source pages and comparisons with deterministic rules.
 
-![Extracted financial terms](assets/document-extraction.png)
+![Extracted financial terms](document-extraction.png)
 
 ### Source Verification
 
 Extracted terms can be reviewed alongside the original Arabic PDF, including highlighted supporting text where available.
 
-![Source traceability](assets/source-traceability.png)
+![Source traceability](source-traceability.png)
 
 ### Invoice Reconciliation
 
 Five synthetic invoices demonstrate the review workflow: one matched the expected amount, three differed and one had no matching fee. Suggested entries are not posted automatically.
 
-![Invoice review](assets/invoice-reconciliation.png)
+![Invoice review](invoice-reconciliation.png)
 
 ## 07 — Technology Stack
 
@@ -205,4 +193,4 @@ python -m pytest --run-slow
 
 This repository showcases the project's architecture, functionality and financial outputs.
 
-**Developed by Rahf Swi**
+
