@@ -21,7 +21,7 @@ I built Fund NAV Agent to automate this process, from reading the original Arabi
 ## 02 — System Architecture
 
 <p align="center">
-  <img src="system-architecture.png" alt="System architecture" width="400">
+  <img src="fund-workflow-navy.png" alt="System architecture" width="400">
 </p>
 
 ## 03 — Engineering Decisions
@@ -62,7 +62,7 @@ The demonstration uses publicly available Terms and Conditions of the SNB Capita
 The model applies the full operating expense estimate in the absence of actual expense data. Fee bases and VAT treatment are configurable. Property is held at cost in this example.
 
 <p align="center">
-  <img src="nav-performance.png" alt="NAV per unit — 2026" width="510">
+  <img src="nav-performance-dark.png" alt="NAV per unit — 2026" width="510">
 </p>
 
 > These figures are illustrative and do not reflect actual fund performance.
