@@ -20,7 +20,9 @@ I built Fund NAV Agent to automate this process, from reading the original Arabi
 
 ## 02 — System Architecture
 
-![System architecture](system-architecture.png)
+<p align="center">
+  <img src="system-architecture.png" alt="System architecture" width="400">
+</p>
 
 ## 03 — Engineering Decisions
 
@@ -59,7 +61,9 @@ The demonstration uses publicly available Terms and Conditions of the SNB Capita
 
 The model applies the full operating expense estimate in the absence of actual expense data. Fee bases and VAT treatment are configurable. Property is held at cost in this example.
 
-![NAV per unit — 2026](nav-performance.png)
+<p align="center">
+  <img src="nav-performance.png" alt="NAV per unit — 2026" width="510">
+</p>
 
 > These figures are illustrative and do not reflect actual fund performance.
 
@@ -79,7 +83,9 @@ The formula-driven workbook allows users to inspect calculations, change assumpt
 | Daily | Daily balances and accruals |
 | Invoices | Invoice comparisons and suggested entries, when provided |
 
-![Balance sheet and reconciliation checks](financial-workbook.png)
+<p align="center">
+  <img src="financial-workbook.png" alt="Balance sheet and reconciliation checks" width="560">
+</p>
 
 ## 06 — Application Walkthrough
 
@@ -87,19 +93,25 @@ The formula-driven workbook allows users to inspect calculations, change assumpt
 
 The demonstration extracted 49 entries: 45 fee entries and 4 redemption tiers. Users can inspect fee bases, payment schedules, source pages and comparisons with deterministic rules.
 
-![Extracted financial terms](document-extraction.png)
+<p align="center">
+  <img src="document-extraction.png" alt="Extracted financial terms" width="560">
+</p>
 
 ### Source Verification
 
 Extracted terms can be reviewed alongside the original Arabic PDF, including highlighted supporting text where available.
 
-![Source traceability](source-traceability.png)
+<p align="center">
+  <img src="source-traceability.png" alt="Source traceability" width="560">
+</p>
 
 ### Invoice Reconciliation
 
 Five synthetic invoices demonstrate the review workflow: one matched the expected amount, three differed and one had no matching fee. Suggested entries are not posted automatically.
 
-![Invoice review](invoice-reconciliation.png)
+<p align="center">
+  <img src="invoice-reconciliation.png" alt="Invoice review" width="560">
+</p>
 
 ## 07 — Technology Stack
 
